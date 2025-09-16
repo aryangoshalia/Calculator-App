@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.aryan.calculator.CalculatorController">
+
+    <!-- Display at the top -->
+    <top>
+        <TextField fx:id="display" editable="false" prefHeight="50" />
+    </top>
+
+    <!-- Buttons in the center -->
+    <center>
+        <GridPane hgap="5" vgap="5">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+            </columnConstraints>
+
+            <!-- Row 0 -->
+            <Button text="7" onAction="#onNumberClick" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Button text="8" onAction="#onNumberClick" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Button text="9" onAction="#onNumberClick" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <Button text="/" onAction="#onOperatorClick" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <!-- Row 1 -->
+            <Button text="4" onAction="#onNumberClick" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Button text="5" onAction="#onNumberClick" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Button text="6" onAction="#onNumberClick" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <Button text="*" onAction="#onOperatorClick" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <!-- Row 2 -->
+            <Button text="1" onAction="#onNumberClick" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Button text="2" onAction="#onNumberClick" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Button text="3" onAction="#onNumberClick" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <Button text="-" onAction="#onOperatorClick" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+            <!-- Row 3 -->
+            <Button text="0" onAction="#onNumberClick" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Button text="C" onAction="#onClearClick" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <Button text="=" onAction="#onEqualsClick" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+            <Button text="+" onAction="#onOperatorClick" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+        </GridPane>
+    </center>
+
+
+    <!-- History on the right -->
+    <right>
+        <VBox spacing="5">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="History"/>
+            <ListView fx:id="historyList" prefWidth="200" prefHeight="300"/>
+            <Button text="Clear History" onAction="#onClearHistoryClick"/>
+        </VBox>
+    </right>
+
+</BorderPane>
